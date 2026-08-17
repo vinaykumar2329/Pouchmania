@@ -21,12 +21,18 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/pouchapp')
+mongoose.connect(process.env.MONGODB_URI, {
+  serverSelectionTimeoutMS: 30000,
+  socketTimeoutMS: 45000,
+})
   .then(async () => {
     console.log('MongoDB connected');
     await seedAdmin();
   })
-  .catch(err => console.log(err));
+  .catch(err => {
+    console.error('MongoDB connection error:', err.message);
+    console.error('Make sure MongoDB Atlas allows connections from Render (0.0.0.0/0 or Render IPs)');
+  });
 
 app.use('/api/auth', authRoutes);
 app.use('/api/workers', workerRoutes);
