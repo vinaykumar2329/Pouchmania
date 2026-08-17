@@ -113,11 +113,7 @@ const Login = () => {
           </Button>
         </form>
 
-        {!isRegister && (
-          <p className="mt-4 text-center text-xs text-gray-500">
-            Use admin@example.com / Admin@123
-          </p>
-        )}
+        
       </div>
     </div>
   );
