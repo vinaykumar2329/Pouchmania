@@ -22,6 +22,7 @@ app.use(cors());
 app.use(express.json());
 
 mongoose.connect(process.env.MONGODB_URI, {
+  dbName: 'pouchapp',
   serverSelectionTimeoutMS: 30000,
   socketTimeoutMS: 45000,
 })
