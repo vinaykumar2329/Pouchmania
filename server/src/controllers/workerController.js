@@ -61,8 +61,15 @@ exports.updateWorker = async (req, res) => {
 
 exports.deleteWorker = async (req, res) => {
   try {
+    const worker = await Worker.findById(req.params.id);
+    if (!worker) {
+      return res.status(404).json({ message: 'Worker not found' });
+    }
     await Worker.findByIdAndDelete(req.params.id);
-    res.json({ message: 'Worker deleted' });
+    if (worker.email) {
+      await User.findOneAndDelete({ email: worker.email });
+    }
+    res.json({ message: 'Worker and user deleted' });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
