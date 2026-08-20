@@ -6,7 +6,7 @@ import { Input, Select, Button } from '../components/FormElements';
 const Workers = () => {
   const [workers, setWorkers] = useState([]);
   const [editingId, setEditingId] = useState(null);
-  const [form, setForm] = useState({ name: '', phone: '', email: '' });
+  const [form, setForm] = useState({ name: '', phone: '', email: '', password: '' });
 
   useEffect(() => {
     loadWorkers();
@@ -81,6 +81,11 @@ const Workers = () => {
           <div className="md:col-span-3">
             <Input label="Email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} icon={Users} placeholder="Enter email address" />
           </div>
+          {!editingId && (
+            <div className="md:col-span-3">
+              <Input label="Password" type="text" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} icon={Users} placeholder="Enter password" />
+            </div>
+          )}
           <div className="md:col-span-3 flex flex-col sm:flex-row sm:items-end gap-2">
             <Button type="submit" className="w-full sm:flex-1 bg-blue-600 hover:bg-blue-700 text-white">
               {editingId ? 'Update Worker' : 'Add Worker'}

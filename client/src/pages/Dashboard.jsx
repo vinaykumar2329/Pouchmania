@@ -85,7 +85,7 @@ const Dashboard = () => {
         </div>
         <div className="bg-white p-4 sm:p-6 rounded-lg shadow">
           <h3 className="text-gray-500 text-sm">Net Profit</h3>
-          <p className="text-xl sm:text-2xl font-bold text-green-600">₹{summary.netProfit.toLocaleString()}</p>
+          <p className={`text-xl sm:text-2xl font-bold ${summary.netProfit >= 0 ? 'text-green-600' : 'text-red-600'}`}>₹{summary.netProfit.toLocaleString()}</p>
         </div>
       </div>
 
