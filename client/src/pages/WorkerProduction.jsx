@@ -306,12 +306,16 @@ const WorkerProduction = () => {
             )}
             {productions.length > 0 && (
               <tr className="bg-gray-50 font-bold">
-                <td colSpan="3" className="px-6 py-4 text-right text-gray-700">Total</td>
+                <td className="px-6 py-4 text-gray-700">Total</td>
                 <td className="px-6 py-4"></td>
                 <td className="px-6 py-4">
+                  {productions.reduce((sum, p) => sum + (parseFloat(p.quantity) || 0), 0)}
+                </td>
+                <td className="px-6 py-4"></td>
+                <td className="px-6 py-4 text-green-600 font-semibold">
                   ₹{productions.reduce((sum, p) => {
                     const displayRate = p.labourRate || 0;
-                    return sum + (p.quantity * displayRate);
+                    return sum + ((parseFloat(p.quantity) || 0) * displayRate);
                   }, 0).toLocaleString()}
                 </td>
                 <td className="px-6 py-4"></td>
