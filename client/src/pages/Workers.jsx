@@ -30,7 +30,7 @@ const Workers = () => {
       } else {
         await workersAPI.create(form);
       }
-      setForm({ name: '', phone: '', email: '' });
+      setForm({ name: '', phone: '', email: '', password: '' });
       loadWorkers();
     } catch (err) {
       alert(err.response?.data?.message || 'Error');

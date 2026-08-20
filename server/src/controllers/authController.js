@@ -14,7 +14,7 @@ async function logActivity(userId, userName, userRole, action, details = '', met
 exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
-    const user = await User.findOne({ email, status: 'ACTIVE' });
+    const user = await User.findOne({ email: email.toLowerCase(), status: 'ACTIVE' });
     if (user && await user.matchPassword(password)) {
       const token = generateToken(user._id);
       await logActivity(user._id, user.name, user.role, 'LOGIN', 'User logged in');
