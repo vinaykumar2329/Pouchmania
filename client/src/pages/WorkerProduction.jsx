@@ -20,6 +20,7 @@ const WorkerProduction = () => {
   const [customRate, setCustomRate] = useState('');
   const [editingId, setEditingId] = useState(null);
   const [editForm, setEditForm] = useState({ productId: '', quantity: '', labourRate: '' });
+  const [workerRates, setWorkerRates] = useState({});
 
   useEffect(() => {
     loadData();
@@ -32,6 +33,17 @@ const WorkerProduction = () => {
       const workerRes = await workersAPI.getMyProfile();
       const productsRes = await productsAPI.getAll();
       const prodRes = await productionAPI.getAll();
+      const ratesRes = await workerProductRateAPI.getAll({ workerId: workerRes.data._id });
+      
+      const ratesMap = {};
+      if (ratesRes.data && Array.isArray(ratesRes.data)) {
+        ratesRes.data.forEach(r => {
+          if (r.productId && r.productId._id) {
+            ratesMap[r.productId._id] = r.rate;
+          }
+        });
+      }
+      setWorkerRates(ratesMap);
       
       const allProductions = prodRes.data.data || prodRes.data;
       const myProductions = allProductions.filter(p => p.workerId && p.workerId._id === workerRes.data._id);
@@ -48,10 +60,12 @@ const WorkerProduction = () => {
 
   const startEdit = (p) => {
     setEditingId(p._id);
+    const productId = p.productId?._id || '';
+    const hasMappedRate = workerRates[productId] !== undefined;
     setEditForm({
-      productId: p.productId?._id || '',
+      productId: productId,
       quantity: p.quantity || '',
-      labourRate: p.labourRate || ''
+      labourRate: hasMappedRate ? workerRates[productId] : (p.labourRate || '')
     });
   };
 
@@ -64,25 +78,32 @@ const WorkerProduction = () => {
     setSubmitting(true);
     setMessage('');
     try {
-      const rateValue = parseFloat(editForm.labourRate);
       const qtyValue = parseFloat(editForm.quantity);
+      const productId = editForm.productId;
+      const hasMappedRate = workerRates[productId] !== undefined;
 
-      if (isNaN(rateValue) || rateValue < 0) {
-        setMessage('Please enter a valid rate');
-        setSubmitting(false);
-        return;
-      }
       if (isNaN(qtyValue) || qtyValue <= 0) {
         setMessage('Please enter a valid quantity');
         setSubmitting(false);
         return;
       }
 
-      await productionAPI.update(p._id, {
+      const updateData = {
         productId: editForm.productId,
         quantity: qtyValue,
-        labourRate: rateValue
-      });
+      };
+
+      if (!hasMappedRate) {
+        const rateValue = parseFloat(editForm.labourRate);
+        if (isNaN(rateValue) || rateValue < 0) {
+          setMessage('Please enter a valid rate');
+          setSubmitting(false);
+          return;
+        }
+        updateData.labourRate = rateValue;
+      }
+
+      await productionAPI.update(p._id, updateData);
       setEditingId(null);
       setEditForm({ productId: '', quantity: '', labourRate: '' });
       loadData();
@@ -272,7 +293,7 @@ const WorkerProduction = () => {
                       <Input label="" type="number" min="1" value={editForm.quantity} onChange={(e) => setEditForm({ ...editForm, quantity: parseFloat(e.target.value) })} />
                     </td>
                     <td className="px-6 py-4">
-                      <Input label="" type="number" step="0.01" min="0" value={editForm.labourRate} onChange={(e) => setEditForm({ ...editForm, labourRate: e.target.value })} />
+                      <Input label="" type="number" step="0.01" min="0" value={editForm.labourRate} onChange={(e) => setEditForm({ ...editForm, labourRate: e.target.value })} disabled={workerRates[editForm.productId] !== undefined} />
                     </td>
                     <td className="px-6 py-4 font-semibold">₹{editEarnings.toLocaleString()}</td>
                     <td className="px-6 py-4 whitespace-nowrap space-x-1">
