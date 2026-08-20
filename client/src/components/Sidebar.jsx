@@ -40,6 +40,7 @@ const Sidebar = ({ onClose }) => {
           <NavLink
             key={item.path}
             to={item.path}
+            end
             onClick={onClose}
             className={({ isActive }) =>
               `block px-4 py-3 hover:bg-gray-700 ${isActive ? 'bg-gray-700' : ''}`

@@ -22,6 +22,7 @@ exports.login = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
+        mobile: user.mobile,
         role: user.role,
         token
       });
@@ -35,15 +36,19 @@ exports.login = async (req, res) => {
 
 exports.register = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password, mobile, role } = req.body;
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       return res.status(400).json({ message: 'User already exists with this email' });
     }
+    const existingMobile = await User.findOne({ mobile });
+    if (existingMobile) {
+      return res.status(400).json({ message: 'User already exists with this mobile number' });
+    }
 
     const userRole = role === 'ADMIN' ? 'WORKER' : 'WORKER';
 
-    const user = await User.create({ name, email, password, role: userRole });
+    const user = await User.create({ name, email, password, mobile, role: userRole });
     const token = generateToken(user._id);
 
     await Worker.create({
@@ -58,6 +63,7 @@ exports.register = async (req, res) => {
       _id: user._id,
       name: user.name,
       email: user.email,
+      mobile: user.mobile,
       role: user.role,
       token
     });
@@ -82,6 +88,7 @@ exports.seedAdmin = async () => {
       name: 'Admin',
       email: 'admin@example.com',
       password: 'Admin@123',
+      mobile: '9999999999',
       role: 'ADMIN'
     });
     console.log('Admin seeded: admin@example.com / Admin@123');

@@ -91,10 +91,6 @@ const Production = () => {
 
   const handleProductChange = async (productId) => {
     let rate = '';
-    const product = products.find(p => p._id === productId);
-    if (product) {
-      rate = product.sellingPrice;
-    }
     if (form.workerId && productId) {
       try {
         const res = await workerProductRateAPI.getAll({ workerId: form.workerId, productId });
@@ -256,7 +252,7 @@ const Production = () => {
         </form>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
         <div className="overflow-x-auto">
           <table className="min-w-full">
             <thead className="bg-gray-50">
@@ -272,7 +268,7 @@ const Production = () => {
             </thead>
             <tbody className="divide-y divide-gray-200">
               {productions.map((p) => {
-                const displayRate = p.productId?.sellingPrice || p.labourRate || 0;
+                const displayRate = p.labourRate || 0;
                 const displayEarnings = p.quantity * displayRate;
                 return (
                   <tr key={p._id} className={editingId === p._id ? 'bg-blue-50' : ''}>
@@ -295,7 +291,7 @@ const Production = () => {
                   <td className="px-4 sm:px-6 py-4"></td>
                   <td className="px-4 sm:px-6 py-4">
                     ₹{productions.reduce((sum, p) => {
-                      const displayRate = p.productId?.sellingPrice || p.labourRate || 0;
+                      const displayRate = p.labourRate || 0;
                       return sum + (p.quantity * displayRate);
                     }, 0).toLocaleString()}
                   </td>

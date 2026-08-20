@@ -161,7 +161,7 @@ const Purchase = () => {
         </form>
       </div>
 
-      <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200">
         <div className="px-4 sm:px-6 py-4 flex items-center justify-between border-b">
           <h2 className="text-base sm:text-lg font-bold text-gray-900">Purchase Records</h2>
           <div className="relative">

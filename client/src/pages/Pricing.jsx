@@ -127,10 +127,10 @@ const Pricing = () => {
         </form>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
         <div className="px-4 sm:px-6 py-4 border-b">
           <h2 className="text-sm sm:text-base sm:text-lg font-bold">Worker Product Rates</h2>
-          <p className="text-xs sm:text-sm text-gray-500">Set custom rates for each worker-product combination. These rates override default product price and worker default rate.</p>
+          <p className="text-xs sm:text-sm text-gray-500">Set custom rates for each worker-product combination. If no rate is set, the field remains empty.</p>
         </div>
         <div className="overflow-x-auto">
           <table className="min-w-full">
@@ -138,7 +138,6 @@ const Pricing = () => {
               <tr>
                 <th className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Worker</th>
                 <th className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Product</th>
-                <th className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Product Price</th>
                 <th className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Custom Rate</th>
                 <th className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
               </tr>
@@ -148,7 +147,6 @@ const Pricing = () => {
                 <tr key={r._id} className={editingId === r._id ? 'bg-blue-50' : ''}>
                   <td className="px-4 sm:px-6 py-4">{r.workerId?.name}</td>
                   <td className="px-4 sm:px-6 py-4">{r.productId?.name}</td>
-                  <td className="px-4 sm:px-6 py-4">₹{r.productId?.sellingPrice || 0}</td>
                   <td className="px-4 sm:px-6 py-4 font-semibold">₹{r.rate}</td>
                   <td className="px-4 sm:px-6 py-4">
                     <Button variant="link" onClick={() => handleEdit(r)}>Edit</Button>
@@ -158,7 +156,7 @@ const Pricing = () => {
               ))}
               {rates.length === 0 && (
                 <tr>
-                  <td colSpan="5" className="px-6 py-8 text-center text-gray-500">
+                    <td colSpan="4" className="px-6 py-8 text-center text-gray-500">
                     No custom rates set. Add a rate above or go to Workers page to manage rates per worker.
                   </td>
                 </tr>

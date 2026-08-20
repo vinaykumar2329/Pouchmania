@@ -8,12 +8,17 @@ const Login = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [mobile, setMobile] = useState('');
   const [role] = useState('WORKER');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const { login, register } = useAuth();
+
+  const validateMobile = (value) => {
+    return /^[6-9]\d{9}$/.test(value);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,11 +27,18 @@ const Login = () => {
     setLoading(true);
     try {
       if (isRegister) {
-        await register(name, email, password, role);
+        if (!validateMobile(mobile)) {
+          setError('Please enter a valid 10-digit mobile number');
+          setLoading(false);
+          return;
+        }
+        await register(name, email, password, mobile, role);
         setSuccess('Registration successful! Please login.');
         setIsRegister(false);
         setName('');
+        setEmail('');
         setPassword('');
+        setMobile('');
       } else {
         await login(email, password);
       }
@@ -72,6 +84,21 @@ const Login = () => {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name"
                 required
+              />
+            </div>
+          )}
+
+          {isRegister && (
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Mobile Number</label>
+              <Input
+                type="tel"
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+                placeholder="Enter 10-digit mobile number"
+                required
+                maxLength={10}
+                pattern="[6-9][0-9]{9}"
               />
             </div>
           )}

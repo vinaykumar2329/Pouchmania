@@ -42,6 +42,7 @@ exports.createWorker = async (req, res) => {
       name,
       email: email || `${phone}@worker.local`,
       password: phone || 'worker123',
+      mobile: phone || '0000000000',
       role: 'WORKER'
     });
     res.status(201).json({ worker, user });

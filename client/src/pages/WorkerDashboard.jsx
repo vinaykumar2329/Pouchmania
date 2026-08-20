@@ -57,11 +57,12 @@ const WorkerDashboard = () => {
         </div>
       </div>
 
-      <div className="bg-white rounded-lg shadow overflow-hidden">
+      <div className="bg-white rounded-lg shadow">
         <div className="px-6 py-4 border-b flex items-center justify-between">
           <h2 className="text-sm sm:text-base sm:text-lg font-bold">Recent Production</h2>
         </div>
-        <table className="min-w-full">
+        <div className="overflow-x-auto">
+          <table className="min-w-full">
           <thead className="bg-gray-50">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
@@ -73,7 +74,7 @@ const WorkerDashboard = () => {
           </thead>
           <tbody className="divide-y divide-gray-200">
             {productions.slice(0, 10).map((p) => {
-              const displayRate = p.productId?.sellingPrice || p.labourRate || 0;
+              const displayRate = p.labourRate || 0;
               const displayEarnings = p.quantity * displayRate;
               return (
                 <tr key={p._id}>
@@ -96,6 +97,7 @@ const WorkerDashboard = () => {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

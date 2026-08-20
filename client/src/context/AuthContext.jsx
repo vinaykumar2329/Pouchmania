@@ -23,8 +23,8 @@ export const AuthProvider = ({ children }) => {
     setUser(res.data);
   };
 
-  const register = async (name, email, password, role) => {
-    const res = await authAPI.register({ name, email, password, role });
+  const register = async (name, email, password, mobile, role) => {
+    const res = await authAPI.register({ name, email, password, mobile, role });
     return res.data;
   };
 
