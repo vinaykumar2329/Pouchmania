@@ -80,8 +80,6 @@ const WorkerDashboard = () => {
                 <tr key={p._id}>
                   <td className="px-6 py-4">{new Date(p.date).toLocaleDateString()}</td>
                   <td className="px-6 py-4">{p.productId?.name}</td>
-                  <td className="px-6 py-4">{p.materialId?.name || '-'}</td>
-                  <td className="px-6 py-4">{p.materialQuantity || '-'}</td>
                   <td className="px-6 py-4">{p.quantity}</td>
                   <td className="px-6 py-4">₹{displayRate}</td>
                   <td className="px-6 py-4 font-semibold">₹{displayEarnings.toLocaleString()}</td>
@@ -90,7 +88,7 @@ const WorkerDashboard = () => {
             })}
             {productions.length === 0 && (
               <tr>
-                <td colSpan="7" className="px-6 py-8 text-center text-gray-500">
+                <td colSpan="5" className="px-6 py-8 text-center text-gray-500">
                   No production records yet. Go to Production to add entries.
                 </td>
               </tr>
