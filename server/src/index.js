@@ -28,11 +28,16 @@ mongoose.connect(process.env.MONGODB_URI, {
 })
   .then(async () => {
     console.log('MongoDB connected');
-    await seedAdmin();
+    try {
+      await seedAdmin();
+    } catch (seedErr) {
+      console.error('Error seeding admin:', seedErr.message);
+    }
   })
   .catch(err => {
     console.error('MongoDB connection error:', err.message);
     console.error('Make sure MongoDB Atlas allows connections from Render (0.0.0.0/0 or Render IPs)');
+    process.exit(1);
   });
 
 app.use('/api/auth', authRoutes);

@@ -82,15 +82,19 @@ exports.getMe = async (req, res) => {
 };
 
 exports.seedAdmin = async () => {
-  const existing = await User.findOne({ email: 'admin@example.com' });
-  if (!existing) {
-    await User.create({
-      name: 'Admin',
-      email: 'admin@example.com',
-      password: 'Admin@123',
-      mobile: '9999999999',
-      role: 'ADMIN'
-    });
-    console.log('Admin seeded: admin@example.com / Admin@123');
+  try {
+    const existing = await User.findOne({ email: 'admin@example.com' });
+    if (!existing) {
+      await User.create({
+        name: 'Admin',
+        email: 'admin@example.com',
+        password: 'Admin@123',
+        mobile: '9999999999',
+        role: 'ADMIN'
+      });
+      console.log('Admin seeded: admin@example.com / Admin@123');
+    }
+  } catch (err) {
+    console.error('Error in seedAdmin:', err.message);
   }
 };
